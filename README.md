@@ -1,95 +1,70 @@
 <h1 align="center">
-EES Models for the Thermoenergetic Analysis of Conventional and Modified Molten Salt Steam Generators (MSSG)
+EES Models of a Conventional and a Modified Molten Salt Steam Generator (MSSG) for Solar Tower Plants: Design and Part-Load Operation
 </h1>
 
 ## Overview
 
-This repository contains the complete **Engineering Equation Solver (EES)** models developed for the numerical analyses presented in the manuscript:
+This repository contains the **Engineering Equation Solver (EES)** models used for the numerical analyses of the manuscript:
 
-**Optimization of Molten Salt Steam Generators for Enhanced Rankine Cycle Performance and Reduced Salt Flow in Solar Tower Plants**
+**Optimized Configuration of Molten Salt Steam Generator for Achieving Advanced Steam Conditions in Solar Tower Plants: Design, Cost and Part-Load Trade-offs**
 
-The repository is provided as supplementary material to facilitate transparency, reproducibility, and future research related to the thermodynamic modeling of Molten Salt Steam Generators (MSSGs) for Solar Tower Power Plants.
+The models are provided as supplementary material to support transparency and reproducibility. Each file is plain EES code that can be pasted into a blank EES Equations window and solved; no external data files are required.
 
 ## Repository Structure
 
 | File | Description |
 |------|-------------|
-| **01_Rankine_Cycle_100MW_EES_Model.EES** | Thermodynamic model of a 100 MW regenerative Rankine cycle used as the reference power block. Includes turbines, condenser, feedwater heaters, deaerator, pumps, flash tank, drain cooler, and complete mass and energy balances. |
-| **02_Conventional_MSSG_EES_Model.EES** | Numerical model of the conventional Molten Salt Steam Generator (MSSG) configuration, including the Superheater (SH), Reheater (RH), Evaporator (Evap), and Preheater (PH). Heat exchanger performance is evaluated using the effectiveness–NTU method. |
-| **03_Modified_MSSG_SH1_EES_Model.EES** | Numerical model of the proposed MSSG configuration incorporating an additional Primary Superheater (SH1) and a Secondary Superheater (SH2). The model evaluates the thermoenergetic feasibility of producing steam at 16.7 MPa and 538 °C while reducing molten salt mass flow. |
+| **APPENDIX A1** | Case A (conventional MSSG: SH and RH in parallel, EV, PH; RH attemperation). Design point of the complete 100 MWe regenerative reheat Rankine cycle and sizing (UA) of each exchanger by the effectiveness–NTU method. |
+| **APPENDIX A2** | Case B (modified MSSG with primary superheater SH1 placed after the RH in the RH salt branch, and secondary superheater SH2). Design point of the same cycle and sizing of each exchanger. |
+| **APPENDIX A3** | Case A at part load (constant pressure). Fixed UA from A1 corrected with the flow; control of main steam temperature with the salt split and of reheat temperature with spray attemperation. |
+| **APPENDIX A4** | Case B at part load (constant pressure). Fixed UA from A2 corrected with the flow; control of reheat temperature with the salt split and of main steam temperature with a salt bypass of the SH1 (returned to the EV inlet). |
+
+Each file contains a header with the configuration, design criteria, method, instructions (HOW TO REPRODUCE) and a block of EXPECTED RESULTS for verification.
 
 ## Software Requirements
 
-The models were developed using:
+- Engineering Equation Solver (EES), SI unit system (K, Pa, kJ, kg)
+- Water and steam properties: `Steam_IAPWS` (EES built-in)
+- Solar salt properties: `Salt(60NaNO3_40KNO3)` (EES built-in)
 
-- Engineering Equation Solver (EES)
-- SI Unit System
-- IAPWS Steam Property Library
-- Solar Salt Property Library (60 wt.% NaNO₃ / 40 wt.% KNO₃)
+## How to Run
 
-## Model Features
-
-The models include:
-
-- Complete mass and energy balances
-- Regenerative Rankine cycle analysis
-- Steam property calculations using the IAPWS formulation
-- Molten salt thermophysical property calculations
-- Heat exchanger analysis based on the effectiveness–NTU method
-- Thermal compatibility assessment
-- Heat Rate calculation
-- Thermal efficiency calculation
-- Molten salt mass flow estimation
-- Heat exchanger effectiveness, NTU, and UA calculations
+1. Open EES and a blank Equations window.
+2. Paste the content of the selected file and run **Calculate > Solve**.
+3. Compare the Solution window with the EXPECTED RESULTS block at the end of the file.
+4. Part-load files (APPENDIX A3 and APPENDIX A4): after solving the design point (X_load = 1), use **Calculate > Update Guesses**, put the line `X_load = 1` between braces and sweep `X_load` in a Parametric Table (Solve Table with "Update guess values" checked). APPENDIX A4 requires a two-step start-up described in its header (`Modo_cal = 1`, then `Modo_cal = 0`).
 
 ## Design Conditions
 
 | Parameter | Value |
 |-----------|------:|
-| Net Electrical Output | 100 MW |
-| Main Steam Pressure | 16.7 MPa |
-| Main Steam Temperature | 538 °C |
-| Reheat Pressure | 2.5 MPa |
-| Reheat Temperature | 538 °C |
-| Heat Transfer Fluid | Solar Salt (60 wt.% NaNO₃ / 40 wt.% KNO₃) |
+| Net electrical output | 100 MW |
+| Main steam | 16.7 MPa / 538 °C |
+| Reheat | 2.5 MPa / 538 °C |
+| Hot salt temperature | 565.55 °C |
+| Cold salt temperature (both cases) | 296.1 °C |
+| Heat transfer fluid | Solar salt (60 wt.% NaNO₃ / 40 wt.% KNO₃) |
 
+## Methods
 
-## Computational Workflow
-
-```text
-Reference Rankine Cycle Model
-            │
-            ▼
-Conventional MSSG Model
-            │
-            ▼
-Thermoenergetic Feasibility Assessment
-            │
-            ▼
-Modified MSSG (SH1–SH2) Model
-            │
-            ▼
-Performance Comparison
-```
-
-## Purpose
-
-The purpose of this repository is to provide the complete EES implementation used in the numerical analyses reported in the associated publication.
-
-The models allow researchers to reproduce the thermodynamic calculations, evaluate the conventional MSSG configuration, and analyze the proposed SH1-based configuration developed to overcome the thermoenergetic limitations associated with advanced steam conditions.
+- Complete mass and energy balances of the regenerative reheat Rankine cycle (closed HP, LP2 and LP1 heaters, deaerator, flash tank, drain cooler).
+- Drum evaporator with forced circulation and PH recirculation (water to the PH ≥ 245 °C); pump works included in the balance.
+- Design: effectiveness–NTU method in counterflow with mean salt properties per exchanger; EV with isothermal water side.
+- Part load: constant pressure with throttling at the turbine control valves, linear Stodola, constant turbine efficiency, UA corrected with the flow (h ∝ ṁ^0.8), Q = UA·LMTD.
+- Results: thermal efficiency, heat rate, salt mass flow, UA per exchanger, approach temperatures (EV pinch) and minimum load.
 
 ## Citation
 
-If this repository contributes to your research, please cite the associated publication:
-Garrido-Fayad, E. A., et al. *Optimization of Molten Salt Steam Generators for Enhanced Rankine Cycle Performance and Reduced Salt Flow in Solar Tower Plants*. Submitted to **Applied Thermal Engineering**.
+If these models contribute to your research, please cite:
 
-## Author
-**Enrique A. Garrido-Fayad**
-Faculty of Engineering
-Universidad Autónoma de Aguascalientes
-Aguascalientes, Ags. Mexico
+Garrido-Fayad, E. A., Rodrigo, P. M., Salgado-Tránsito, I. *Optimized Configuration of Molten Salt Steam Generator for Achieving Advanced Steam Conditions in Solar Tower Plants: Design, Cost and Part-Load Trade-offs*. Submitted to **Sustainable Energy Technologies and Assessments**.
 
+## Authors
+
+**Enrique A. Garrido-Fayad** (corresponding author), Faculty of Engineering, Universidad Autónoma de Aguascalientes, Aguascalientes, Ags., Mexico
+P. M. Rodrigo
+I. Salgado-Tránsito
 
 ## License
-This repository is made available for academic and research purposes.
-© Enrique A. Garrido-Fayad. All rights reserved.
+
+This repository is distributed under the BSD 3-Clause License (see `LICENSE`).
